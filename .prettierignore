@@ -1,0 +1,45 @@
+# Dependencies
+
+node_modules/
+
+# Build outputs
+
+dist/
+build/
+.next/
+out/
+coverage/
+
+# Logs
+
+*.log
+
+# Lock files (prettier can format package.json)
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Generated files
+
+*.tsbuildinfo
+
+# Vendor
+
+vendor/
+.phpunit.result.cache
+
+# IDE
+
+.vscode/
+.idea/
+
+# OS
+
+.DS_Store
+Thumbs.db
+
+# Cache
+
+.cache/
+.eslintcache

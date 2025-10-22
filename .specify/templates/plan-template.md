@@ -31,7 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Secure Authentication and Authorization: Plan must include Argon2 password hashing, JWT with refresh tokens, role-based access (USER, ADMIN, MODERATOR), and secure session management.
+- Type-Safe Backend Development: If backend involved, ensure NestJS with TypeScript strict mode, input validation, and Swagger docs.
+- Modern Frontend UI/UX: If frontend, use Next.js, Shadcn/ui, Tailwind CSS, with theme toggle and error boundaries.
+- Cross-Platform Mobile Development: If mobile, use KMM, Jetpack Compose, Ktor, SQLDelight, offline-first.
+- PHP Web Standards: If PHP, follow MVC, PHP 8.4.5 features, JSON data, RESTful API, security sanitization.
+- Comprehensive Error Handling: Include error boundaries, 404 pages, structured logging.
+- Performance and Scalability: Implement rate limiting, caching, server-side filtering as needed.
 
 ## Project Structure
 

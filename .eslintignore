@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Coverage
+coverage/
+
+# Logs
+*.log
+
+# Runtime
+.nyc_output/
+
+# Cache
+.eslintcache
+.cache/
+
+# Generated files
+*.tsbuildinfo
+
+# Config files that might not need linting
+*.config.js
+*.config.ts
+*.config.mjs
+
+# Vendor files
+vendor/
+
+# PHP vendor
+/vendor/
+
+# Kotlin build
+build/
+out/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

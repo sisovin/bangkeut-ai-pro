@@ -32,6 +32,16 @@
 - [ ] CHK005 Item with specific criteria
 - [ ] CHK006 Final item in this category
 
+## Constitution Compliance
+
+- [ ] CC001 Secure authentication implemented (Argon2, JWT, roles)
+- [ ] CC002 Type safety enforced in backend
+- [ ] CC003 Modern UI standards met in frontend
+- [ ] CC004 Cross-platform mobile features included
+- [ ] CC005 PHP web standards followed
+- [ ] CC006 Comprehensive error handling added
+- [ ] CC007 Performance and scalability addressed
+
 ## Notes
 
 - Check items off as completed: `[x]`

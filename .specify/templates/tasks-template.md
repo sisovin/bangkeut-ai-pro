@@ -237,6 +237,18 @@ With multiple developers:
 
 ---
 
+## Constitution Compliance Tasks
+
+**Purpose**: Ensure all tasks align with constitution principles
+
+- [ ] CT001 Verify secure authentication implementation (Argon2, JWT, roles)
+- [ ] CT002 Ensure type safety in backend code
+- [ ] CT003 Confirm modern UI components in frontend
+- [ ] CT004 Implement cross-platform mobile features
+- [ ] CT005 Follow PHP web standards
+- [ ] CT006 Add comprehensive error handling
+- [ ] CT007 Address performance and scalability
+
 ## Notes
 
 - [P] tasks = different files, no dependencies

@@ -112,5 +112,13 @@
 - **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+### Constitution Compliance
+
+- **CC-001**: Feature MUST comply with Secure Authentication and Authorization principle (include Argon2, JWT, roles if applicable).
+- **CC-002**: If backend, MUST use TypeScript strict mode and input validation.
+- **CC-003**: If frontend, MUST use Next.js, Shadcn/ui, Tailwind CSS.
+- **CC-004**: If mobile, MUST use KMM, offline-first architecture.
+- **CC-005**: If PHP, MUST follow MVC and security standards.
+- **CC-006**: MUST include comprehensive error handling.
+- **CC-007**: MUST address performance and scalability requirements.
 

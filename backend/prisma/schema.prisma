@@ -1,0 +1,260 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+  SUPER_ADMIN
+}
+
+enum ServiceCategory {
+  CHAT
+  VOICE
+  VIDEO
+  LABS
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  STRIPE
+  PAYPAL
+  CRYPTO
+}
+
+model User {
+  id         String    @id @default(uuid()) @db.Uuid
+  email      String    @unique
+  password   String
+  firstName  String?
+  lastName   String?
+  avatar     String?
+  role       UserRole  @default(USER)
+  isActive   Boolean   @default(true)
+  isVerified Boolean   @default(false)
+  lastLogin  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  // Relations
+  refreshTokens RefreshToken[]
+  orders        Order[]
+  payments      Payment[]
+  userServices  UserService[]
+  apiKeys       ApiKey[]
+  analytics     Analytics[]
+  auditLogs     AuditLog[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  token     String   @unique
+  userId    String   @db.Uuid
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Service {
+  id          String          @id @default(uuid()) @db.Uuid
+  name        String
+  description String
+  slug        String          @unique
+  category    ServiceCategory
+  isActive    Boolean         @default(true)
+  features    Json
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  // Relations
+  packages     Package[]
+  userServices UserService[]
+
+  @@map("services")
+}
+
+model Package {
+  id            String   @id @default(uuid()) @db.Uuid
+  name          String
+  description   String
+  price         Decimal  @db.Decimal(10, 2)
+  originalPrice Decimal? @db.Decimal(10, 2)
+  duration      Int
+  credits       Int?
+  features      Json
+  isPopular     Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  serviceId     String   @db.Uuid
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  service      Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  orders       Order[]
+  userServices UserService[]
+
+  @@map("packages")
+}
+
+model Order {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @db.Uuid
+  packageId String      @db.Uuid
+  status    OrderStatus @default(PENDING)
+  amount    Decimal     @db.Decimal(10, 2)
+  currency  String      @default("USD")
+  metadata  Json?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  // Relations
+  user    User     @relation(fields: [userId], references: [id])
+  package Package  @relation(fields: [packageId], references: [id])
+  payment Payment?
+
+  @@map("orders")
+}
+
+model Payment {
+  id                    String        @id @default(uuid()) @db.Uuid
+  orderId               String        @unique @db.Uuid
+  userId                String        @db.Uuid
+  amount                Decimal       @db.Decimal(10, 2)
+  currency              String        @default("USD")
+  status                PaymentStatus @default(PENDING)
+  method                PaymentMethod
+  stripePaymentIntentId String?
+  metadata              Json?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  // Relations
+  order Order @relation(fields: [orderId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+
+  @@map("payments")
+}
+
+model UserService {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  serviceId String   @db.Uuid
+  packageId String?  @db.Uuid
+  expiresAt DateTime
+  credits   Int?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user    User     @relation(fields: [userId], references: [id])
+  service Service  @relation(fields: [serviceId], references: [id])
+  package Package? @relation(fields: [packageId], references: [id])
+
+  @@unique([userId, serviceId])
+  @@map("user_services")
+}
+
+model ApiKey {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  name      String
+  key       String    @unique
+  prefix    String
+  lastUsed  DateTime?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("api_keys")
+}
+
+enum AnalyticsEventType {
+  API_CALL
+  USER_LOGIN
+  USER_REGISTER
+  ORDER_CREATED
+  PAYMENT_COMPLETED
+  SERVICE_USED
+  ERROR_OCCURRED
+  FEATURE_USED
+}
+
+enum AnalyticsCategory {
+  API_USAGE
+  USER_ACTIVITY
+  PERFORMANCE
+  ERRORS
+  BUSINESS
+}
+
+model Analytics {
+  id           String             @id @default(uuid()) @db.Uuid
+  eventType    AnalyticsEventType
+  category     AnalyticsCategory
+  userId       String?            @db.Uuid
+  sessionId    String?
+  resourceId   String?            @db.Uuid
+  action       String
+  metadata     Json?
+  value        Decimal?           @db.Decimal(10, 2)
+  duration     Int? // in milliseconds
+  ipAddress    String?
+  userAgent    String?
+  statusCode   Int?
+  errorMessage String?
+  createdAt    DateTime           @default(now())
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("analytics")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String?  @db.Uuid
+  action     String
+  resource   String
+  resourceId String?  @db.Uuid
+  details    String?
+  ipAddress  String?
+  userAgent  String?
+  timestamp  DateTime @default(now())
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
